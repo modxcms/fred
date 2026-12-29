@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "vars" as *;
+
 input{
   &::-webkit-input-placeholder { /* Chrome/Opera/Safari */
     color: rgba($black, .5);
@@ -32,7 +35,7 @@ input{
     cursor: pointer;
     transition: $timing;
     &:hover{
-      background-color: darken($primary, 15%);
+      background-color: color.adjust($primary, $lightness: -15%, $space: hsl);
     }
   }
   .fred--browse-small{
@@ -384,7 +387,7 @@ select{
     padding: 10px;
     font-size: 14px;
     color: $white;
-    background: lighten($black, 5%);
+    background: color.adjust($black, $lightness: 5%, $space: hsl);
     &:checked,&:focus,&:active{
       background: $black;
     }

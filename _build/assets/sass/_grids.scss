@@ -1,4 +1,7 @@
+@use "sass:color";
 @use "sass:math";
+@use "vars" as *;
+
 ////
 /// @group Grid
 ////
@@ -154,7 +157,7 @@ $mpGutter: 1.2%;
   }
 
   .fred--card-1, .fred--card-2, .fred--card-3, .card-4 {
-    background-color: lighten($light-gray, 2%);
+    background-color: color.adjust($light-gray, $lightness: 2%, $space: hsl);
     border-radius: $radius;
     //make them equal heights and card caption is at bottom
     display: flex;
@@ -171,7 +174,7 @@ $mpGutter: 1.2%;
 
     figcaption {
       padding: $gridGutter;
-      background-color: lighten($primary, 5%);
+      background-color: color.adjust($primary, $lightness: 5%, $space: hsl);
       border-bottom-left-radius: $radius;
       border-bottom-right-radius: $radius;
 
@@ -185,7 +188,7 @@ $mpGutter: 1.2%;
   }
 
   .fred--tile-1, .fred--tile-2, .fred--tile-3, .fred--tile-4, .fred--tile-5 {
-    background-color: lighten($light-gray, 2%);
+    background-color: color.adjust($light-gray, $lightness: 2%, $space: hsl);
     position: relative;
 
     figcaption {

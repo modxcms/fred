@@ -1,4 +1,7 @@
+@use "sass:color";
 @use "sass:math";
+@use "vars" as *;
+
 button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
   @include btn();
   padding: $btn-padding;
@@ -6,7 +9,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
   background-color: $primary;
   &:hover {
     color: $white;
-    background-color: darken($primary, 10%);
+    background-color: color.adjust($primary, $lightness: -10%, $space: hsl);
   }
 
   @include btn-disabled();
@@ -19,14 +22,14 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
     background-color: $primary;
     &:hover {
       color: $white;
-      background-color: darken($primary, 10%);
+      background-color: color.adjust($primary, $lightness: -10%, $space: hsl);
     }
   }
 
   &-danger {
     background-color: $modxred !important;
     &:hover{
-      background-color: darken($modxred, 10%) !important;
+      background-color: color.adjust($modxred, $lightness: -10%, $space: hsl) !important;
     }
   }
 
@@ -62,7 +65,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
     transition: $timing;
     &:hover, &:focus {
       transform: scale(1.05);
-      background-color: darken($offwhite, 10%);
+      background-color: color.adjust($offwhite, $lightness: -10%, $space: hsl);
     }
     @include btn-disabled();
     &_save{
@@ -76,7 +79,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
       border-radius: 46px;
       margin: 20px 17px 0;
       &:hover{
-        background-color: darken($green, 10%);
+        background-color: color.adjust($green, $lightness: -10%, $space: hsl);
       }
     }
     &_preview{
@@ -125,7 +128,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
     border: 0px solid transparent;
     order: 1;
     &:hover, &:focus {
-      background-color: darken($green, 15%);
+      background-color: color.adjust($green, $lightness: -15%, $space: hsl);
     }
   }
   &-add {
@@ -143,7 +146,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
     right: 27px;
 
     &:hover, &:focus {
-      background-color: darken($green, 15%);
+      background-color: color.adjust($green, $lightness: -15%, $space: hsl);
     }
   }
   &-list {
@@ -235,7 +238,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
   background-position: center center;
   //background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iN3B4IiBoZWlnaHQ9IjE1cHgiIHZpZXdCb3g9IjAgMCA3IDE1IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjxnIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik02LjkwNzU0NzM0LDExLjEzMTMxMzUgQzYuODY0Mzg5NjQsMTEuMDI4Njg5NyA2Ljc4NTkzMDE0LDEwLjk3NzI3ODMgNi42NzI0NjcxNSwxMC45NzcyNzgzIEw0Ljg1NzY1NjAyLDEwLjk3NzI3ODMgTDQuODU3NjU2MDIsMC44NjYyNDQ1MjcgQzQuODU3NjU2MDIsMC43OTA1NjkzODkgNC44MzMyOTI4LDAuNzI4NDE4MzIzIDQuNzg0NzY1MjUsMC42Nzk4OTA3NyBDNC43MzYzMzcxNCwwLjYzMTI2Mzc3NiA0LjY3NDE4NjA3LDAuNjA3IDQuNTk4NTEwOTMsMC42MDcgTDMuMDQyODQ0ODksMC42MDcgQzIuOTY3MTY5NzUsMC42MDcgMi45MDUxMTgxMiwwLjYzMTI2Mzc3NiAyLjg1NjQ5MTEzLDAuNjc5ODkwNzcgQzIuODA3OTYzNTgsMC43Mjg0MTgzMjMgMi43ODM2MDAzNiwwLjc5MDU2OTM4OSAyLjc4MzYwMDM2LDAuODY2MjQ0NTI3IEwyLjc4MzYwMDM2LDEwLjk3NzM3NzcgTDAuOTY4Nzg5MjI3LDEwLjk3NzM3NzcgQzAuODYwNzk1NTM1LDEwLjk3NzM3NzcgMC43ODI0MzU0NywxMS4wMjg3ODkxIDAuNzMzODA4NDc2LDExLjEzMTQxMjkgQzAuNjkwNjUwNzc2LDExLjIzMzkzNzMgMC43MDQxNzQ4NDgsMTEuMzI4NTA2NCAwLjc3NDM4MDY5MiwxMS40MTUwMjA3IEwzLjY1MDUzMzE1LDE0LjUyNjA1NDUgQzMuNzA0NTMsMTQuNTgwMDUxMyAzLjc2OTM2NTk5LDE0LjYwNyAzLjg0NTA0MTEzLDE0LjYwNyBDMy45MTUzNDY0MSwxNC42MDcgMy45NzczOTgwNCwxNC41ODAwNTEzIDQuMDMxMzk0ODgsMTQuNTI2MDU0NSBMNi44NjcwNzQ1NywxMS40MTUwMjA3IEM2LjkzNzI4MDQxLDExLjMyODQwNyA2Ljk1MDkwMzkzLDExLjIzMzkzNzMgNi45MDc1NDczNCwxMS4xMzEzMTM1IFoiIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvZz48L3N2Zz4=");
   background-image: svg-load('long-arrow-alt-down.svg', fill=$white);
-  background-color: darken($modxblue, 10%);
+  background-color: color.adjust($modxblue, $lightness: -10%, $space: hsl);
 }
 
 .fred--move-up-icon {
@@ -244,7 +247,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
   background-position: center center;
   //background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iN3B4IiBoZWlnaHQ9IjE1cHgiIHZpZXdCb3g9IjAgMCA3IDE1IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjxnIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik02LjkwNzU0NzM0LDExLjEzMTMxMzUgQzYuODY0Mzg5NjQsMTEuMDI4Njg5NyA2Ljc4NTkzMDE0LDEwLjk3NzI3ODMgNi42NzI0NjcxNSwxMC45NzcyNzgzIEw0Ljg1NzY1NjAyLDEwLjk3NzI3ODMgTDQuODU3NjU2MDIsMC44NjYyNDQ1MjcgQzQuODU3NjU2MDIsMC43OTA1NjkzODkgNC44MzMyOTI4LDAuNzI4NDE4MzIzIDQuNzg0NzY1MjUsMC42Nzk4OTA3NyBDNC43MzYzMzcxNCwwLjYzMTI2Mzc3NiA0LjY3NDE4NjA3LDAuNjA3IDQuNTk4NTEwOTMsMC42MDcgTDMuMDQyODQ0ODksMC42MDcgQzIuOTY3MTY5NzUsMC42MDcgMi45MDUxMTgxMiwwLjYzMTI2Mzc3NiAyLjg1NjQ5MTEzLDAuNjc5ODkwNzcgQzIuODA3OTYzNTgsMC43Mjg0MTgzMjMgMi43ODM2MDAzNiwwLjc5MDU2OTM4OSAyLjc4MzYwMDM2LDAuODY2MjQ0NTI3IEwyLjc4MzYwMDM2LDEwLjk3NzM3NzcgTDAuOTY4Nzg5MjI3LDEwLjk3NzM3NzcgQzAuODYwNzk1NTM1LDEwLjk3NzM3NzcgMC43ODI0MzU0NywxMS4wMjg3ODkxIDAuNzMzODA4NDc2LDExLjEzMTQxMjkgQzAuNjkwNjUwNzc2LDExLjIzMzkzNzMgMC43MDQxNzQ4NDgsMTEuMzI4NTA2NCAwLjc3NDM4MDY5MiwxMS40MTUwMjA3IEwzLjY1MDUzMzE1LDE0LjUyNjA1NDUgQzMuNzA0NTMsMTQuNTgwMDUxMyAzLjc2OTM2NTk5LDE0LjYwNyAzLjg0NTA0MTEzLDE0LjYwNyBDMy45MTUzNDY0MSwxNC42MDcgMy45NzczOTgwNCwxNC41ODAwNTEzIDQuMDMxMzk0ODgsMTQuNTI2MDU0NSBMNi44NjcwNzQ1NywxMS40MTUwMjA3IEM2LjkzNzI4MDQxLDExLjMyODQwNyA2Ljk1MDkwMzkzLDExLjIzMzkzNzMgNi45MDc1NDczNCwxMS4xMzEzMTM1IFoiIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvZz48L3N2Zz4=");
   background-image: svg-load('long-arrow-alt-up.svg', fill=$white);
-  background-color: darken($modxblue, 10%);
+  background-color: color.adjust($modxblue, $lightness: -10%, $space: hsl);
 }
 
 .fred--cog {
@@ -322,7 +325,7 @@ button.fred--btn, .fred--btn, .fred button.fred--btn, .fred .fred--btn{
   background-repeat: no-repeat;
   background-position: center center;
   background-image: svg-load('object-group-solid.svg', fill=$white);
-  background-color: darken($modxblue, 10%);
+  background-color: color.adjust($modxblue, $lightness: -10%, $space: hsl);
 }
 
 .fred--element_screenshot:before {

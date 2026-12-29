@@ -1,4 +1,7 @@
+@use "sass:color";
 @use "sass:math";
+@use "vars" as *;
+
 .fred--sidebar_close {
   position: absolute;
   right: 8px;
@@ -19,7 +22,7 @@
   }
   &:hover {
     color: $black;
-    background-color: darken($black, 15%);
+    background-color: color.adjust($black, $lightness: -15%, $space: hsl);
   }
 }
 
@@ -265,7 +268,7 @@
         border-right: 1px solid $border-light;
       }
       &:hover {
-        background-color: darken($black, 1%);
+        background-color: color.adjust($black, $lightness: -1%, $space: hsl);
         > i{
           opacity: .75
         }
@@ -533,7 +536,7 @@
     font-style: italic;
   }
   &_hidden {
-    color: darken($border-light, 35%);
+    color: color.adjust($border-light, $lightness: -35%, $space: hsl);
   }
   &_create img {
     border: 1px solid $border-light;

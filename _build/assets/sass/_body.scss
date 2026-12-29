@@ -1,4 +1,7 @@
+@use "sass:color";
 @use "sass:math";
+@use "vars" as *;
+
 .fred--open {
   position: fixed;
   z-index: 10010;
@@ -17,7 +20,7 @@
 
   &:hover {
     color: $white;
-    background-color: darken($black, 15%);
+    background-color: color.adjust($black, $lightness: -15%, $space: hsl);
   }
 
 }
@@ -79,7 +82,7 @@
     //}
   //}
   &.fred--block-active_parent {
-    outline: 3px solid lighten($gray, 15%);
+    outline: 3px solid color.adjust($gray, $lightness: 15%, $space: hsl);
     > .fred--toolbar{
       height: 20px;
       z-index: 2;
@@ -112,7 +115,7 @@
       z-index: 10011;
     }
     &.fred--block-active{
-      outline: 3px solid lighten($lightcoral, 15%);
+      outline: 3px solid color.adjust($lightcoral, $lightness: 15%, $space: hsl);
       box-shadow: 0 0 100vh 100vw rgba(#100,.2), 0 0 50px rgba(#100, .5);
     }
   }

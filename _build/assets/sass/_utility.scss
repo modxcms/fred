@@ -1,4 +1,5 @@
-
+@use "sass:color";
+@use "vars" as *;
 
 .fred--clearfix {
   &:before, &:after { content: " "; display: table; }
@@ -71,7 +72,7 @@
       float: right;
       line-height:0;
 
-      svg{fill: darken($darkblue, 10%);}
+      svg{fill: color.adjust($darkblue, $lightness: -10%, $space: hsl);}
       &:hover{
         svg{fill:$white;}
       }

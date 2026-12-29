@@ -1,3 +1,5 @@
+@use "vars" as *;
+
 .fred--dropzone_highlight {
   background-color: rgba($green, .05);
   padding: 16px 0;

@@ -1,4 +1,6 @@
+@use "sass:color";
 @use "sass:math";
+@use "vars" as *;
 
 .fred--panel{
   font-family: $font-family;
@@ -24,7 +26,7 @@
   //  text-align: right;
   //}
   &_warning{
-    background-color: darken($lightcoral, 10%);
+    background-color: color.adjust($lightcoral, $lightness: -10%, $space: hsl);
     padding: 8px 16px;
     margin-left: calc(5% + 8px);
     margin-right: calc(5% + 8px);
@@ -32,7 +34,7 @@
     line-height: 18px;
     color: $white;
     box-sizing: border-box;
-    border: 1px solid darken($black, 10%);
+    border: 1px solid color.adjust($black, $lightness: -10%, $space: hsl);
     border-radius: $radius 0 0 $radius;
     margin-bottom: 16px;
   }
@@ -87,7 +89,7 @@
         }
       }
       &:hover:not(:focus){
-        background-color: darken($black, 15%);
+        background-color: color.adjust($black, $lightness: -15%, $space: hsl);
       }
       + dd {
         background: $white;

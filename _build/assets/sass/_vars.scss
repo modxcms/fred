@@ -1,15 +1,17 @@
+@use "sass:color";
 @use "sass:math";
+
 // COLORS
 
 $blue: #2a4365; //$was: #031723 and #123764
-$darkblue: darken($blue, 10%);
+$darkblue: color.adjust($blue, $lightness: -10%, $space: hsl);
 $green: #549c89;
 
 $white: #ffffff;
 $offwhite: #f1f1f1;
 $light-gray: #e4e4e4;
 $gray: #b1b1b1;
-$dark-gray: darken($gray, 20%);
+$dark-gray: color.adjust($gray, $lightness: -20%, $space: hsl);
 $black: #272727;
 
 $border-light: $light-gray;
@@ -45,6 +47,25 @@ $btn-padding-small: 3px 11px;
 $sidebar-actions-padding: 12px 30px 12px 20px;
 
 $font-family: "Open Sans", Arial, sans-serif;
+// BREAKPOINTS
+
+$oldmobile: 480px;
+$mobile: 768px;
+$tabletP: 960px;
+$tabletL: 1024px;
+$desktop: 1280px;
+
+//master mixin
+//can be used with specific px/em value or $var
+
+@mixin respond-to($breakpoint){
+	@media only screen and (max-width: $breakpoint) { @content; }
+}
+
+@mixin respond-to-above($breakpoint){
+	@media only screen and (min-width: $breakpoint) { @content; }
+}
+
 //Mixins
 @mixin draggable{
   cursor: grab;
@@ -80,21 +101,21 @@ $font-family: "Open Sans", Arial, sans-serif;
   }
 }
 
-/*------------------------
-mixin that calculates if text needs to be light or dark
-depending on the background color passed.
-
-From this W3C document: http://www.webmasterworld.com/r.cgi?f=88&d=9769&url=http://www.w3.org/TR/AERT#color-contrast
-
-Color brightness is determined by the following formula:
-((Red value X 299) + (Green value X 587) + (Blue value X 114)) / 1000
-------------------------*/
+// ------------------------
+// mixin that calculates if text needs to be light or dark
+// depending on the background color passed.
+//
+// From this W3C document: http://www.webmasterworld.com/r.cgi?f=88&d=9769&url=http://www.w3.org/TR/AERT#color-contrast
+//
+// Color brightness is determined by the following formula:
+// ((Red value X 299) + (Green value X 587) + (Blue value X 114)) / 1000
+// ------------------------
 
 @mixin text-contrast($n) {
-  $color-brightness: round((red($n) * 299) + (green($n) * 587) + (blue($n) * 114) / 1000);
-  $light-color: round((red(#ffffff) * 299) + (green(#ffffff) * 587) + (blue(#ffffff) * 114) / 1000);
+  $color-brightness: math.round((color.channel($n, 'red', $space: rgb) * 299) + (color.channel($n, 'green', $space: rgb) * 587) + (color.channel($n, 'blue', $space: rgb) * 114) / 1000);
+  $light-color: math.round((color.channel(#ffffff, 'red', $space: rgb) * 299) + (color.channel(#ffffff, 'green', $space: rgb) * 587) + (color.channel(#ffffff, 'blue', $space: rgb) * 114) / 1000);
 
-  @if abs($color-brightness) < ($light-color/2){
+  @if math.abs($color-brightness) < math.div($light-color, 2) {
     color: white;
   }
 
