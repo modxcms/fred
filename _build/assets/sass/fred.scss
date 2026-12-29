@@ -6,15 +6,15 @@
 */
 @use "sass:meta";
 
-@use "flatpickr";
-@use "nouislider";
-
 //Part of the Bootstrap - Need Globally
 @use "draggable";
 @use "choices";
 @use "choices-white";
 
 .fred{
+  // Vendor styles are scoped so they don't restyle the client's own widgets
+  @include meta.load-css("flatpickr");
+  @include meta.load-css("nouislider");
   @include meta.load-css("reset");
   @include meta.load-css("breakpoints");
   @include meta.load-css("utility");

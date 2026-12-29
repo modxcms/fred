@@ -396,10 +396,12 @@
   position:fixed !important;
 }
 
-*[data-fred-dropzone] {
+// Dropzones are the client's own elements. Layered, so any unlayered client CSS wins over these defaults
+@layer fred-page {
+  *[data-fred-dropzone] {
     min-height: 5px;
     min-width: 5px;
-    transition: $timing;
+  }
 }
 
 //FireFox hack
