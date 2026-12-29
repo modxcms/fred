@@ -18,7 +18,7 @@
 }
 
 .fred--thumb {
-  &.gu-mirror {
+  &.fred--drag-mirror {
     margin: 0;
     padding: 0;
     cursor: url(images/grabbing.cur);
@@ -46,7 +46,7 @@
       box-shadow: 0 20px 24px rgba(black, .8);
     }
   }
-  &.gu-transit {
+  &.fred--drag-placeholder {
     width: 100%;
     margin: 0 !important;
     padding: 0 !important;
