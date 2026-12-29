@@ -1,5 +1,6 @@
 const path = require('path');
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const CopyPlugin = require("copy-webpack-plugin");
 
 module.exports = (env, options) => {
     const isProd = options.mode === 'production';
@@ -69,15 +70,23 @@ module.exports = (env, options) => {
             },
             extensions: [ '.ts', '.js' ],
             fallback: {
-                "path": require.resolve("path-browserify"),
-                "url":  require.resolve("url/"),
+                path: 'path-browserify',
+                url: 'url/',
             }
         },
 
         plugins: [
             new MiniCssExtractPlugin({
                 filename: "fred.css"
-            })
+            }),
+            new CopyPlugin({
+                patterns: [
+                    {
+                        from: path.resolve(__dirname, 'node_modules/elfinder-material-theme/Material'),
+                        to: 'vendor/elfinder-themes/material',
+                    },
+                ],
+            }),
         ]
     };
 };
