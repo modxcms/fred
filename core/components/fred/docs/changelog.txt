@@ -1,3 +1,10 @@
+3.3.0-pl
+===========================
+- Replace Dragula with Shopify Draggable
+- Add datepicker setting type
+- Stop Fred's date picker, slider and dropzone styles from affecting the site's own CSS
+- Update dependencies
+
 3.2.2-pl
 ===========================
 - Fix dependency conflict with MODX 3.2.3
