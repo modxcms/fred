@@ -47,6 +47,24 @@ input{
   }
 }
 
+// flatpickr sets an inline top relative to the page, but Fred's panels are fixed, so the calendar ends up
+// too low by the page's scroll offset. Anchor it to the input instead.
+.fred--datetime {
+  position: relative;
+  .flatpickr-calendar {
+    top: calc(100% + 2px) !important;
+    left: -14px !important; // use the panel's side padding, the input alone is too narrow for the calendar
+    width: calc(100% + 28px) !important;
+    &.arrowBottom { // opened above the input
+      top: auto !important;
+      bottom: calc(100% + 2px);
+    }
+    .flatpickr-monthDropdown-months {
+      font-size: 14px;
+    }
+  }
+}
+
 //.fred--pages_search {
 //  margin: 32px 8px 16px;
 //  &_wrapper {
