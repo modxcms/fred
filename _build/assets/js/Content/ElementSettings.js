@@ -132,6 +132,8 @@ export class ElementSettings {
                 return ui.colorSwatch(setting, defaultValue, this.setSetting.bind(this));
             case 'colorpicker':
                 return ui.colorPicker(setting, defaultValue, this.setSetting.bind(this));
+            case 'datepicker':
+                return ui.datePicker(setting, defaultValue, this.setSetting.bind(this));
             case 'slider':
                 return ui.slider(setting, defaultValue, this.setSetting.bind(this));
             case 'page':

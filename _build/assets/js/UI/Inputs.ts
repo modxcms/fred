@@ -298,6 +298,62 @@ export const dateTime = (
     return labelEl;
 };
 
+type DatePickerSetting = Setting & {
+    enableTime?: boolean;
+    dateFormat?: string;
+    minDate?: string;
+    maxDate?: string;
+};
+/**
+ * Unlike dateTime, which works with epoch seconds, the value is the formatted date string (empty when cleared)
+ */
+export const datePicker = (
+    setting: DatePickerSetting,
+    defaultValue: string = '',
+    onChange: OnChange<DatePickerSetting, any>,
+    onInit: OnInit<DatePickerSetting, EnhancedLabel<HTMLInputElement> & {picker: any}, any>
+) => {
+    const labelEl = label(setting.label || setting.name, ['fred--label-'+setting.name]) as EnhancedLabel<HTMLInputElement> & {picker: any};
+    const group = div(['fred--input-group', 'fred--datetime']);
+    const inputEl = input();
+    labelEl.inputEl = inputEl;
+
+    // flatpickr needs the input to have a parent to be able to add its native input on mobile devices
+    group.appendChild(inputEl);
+
+    const enableTime = setting.enableTime === true;
+
+    const picker = flatpickr(inputEl, {
+        enableTime,
+        dateFormat: setting.dateFormat || (enableTime ? 'Y-m-d H:i' : 'Y-m-d'),
+        minDate: setting.minDate,
+        maxDate: setting.maxDate,
+        appendTo: group,
+        defaultDate: defaultValue || '',
+        onChange: (selectedDates, dateStr) => {
+            if (typeof onChange === 'function') {
+                onChange(setting.name, dateStr, picker, setting);
+            }
+        }
+    });
+
+    labelEl.picker = picker;
+
+    const clear = a('', 'fred.fe.clear', '', 'fred--close-small', () => {
+        picker.clear();
+    });
+
+    group.appendChild(clear);
+
+    labelEl.appendChild(group);
+
+    if (typeof onInit === 'function') {
+        onInit(setting, labelEl, inputEl);
+    }
+
+    return labelEl;
+};
+
 type ColorSwatchSetting = Setting & {
     options: (string|{
         color: string;
@@ -1194,6 +1250,7 @@ export default {
     toggleGroup,
     area,
     dateTime,
+    datePicker,
     colorSwatch,
     colorPicker,
     slider,

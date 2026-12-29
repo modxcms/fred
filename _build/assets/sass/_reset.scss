@@ -1,3 +1,6 @@
+@use "sass:math";
+@use "vars" as *;
+
 // Reset
 
 /*! sanitize.css | CC0 Public Domain | github.com/jonathantneal/sanitize.css */
@@ -9,7 +12,19 @@ $root-line-height: 1.6em !default;
 $root-text-rendering: optimizeLegibility !default;
 
 $anchor-text-decoration: none !default;
-$form-element-min-height: if(unitless($root-line-height), #{$root-line-height}em, if(unit($root-line-height) != '%', $root-line-height, null)) !default;
+@function -form-element-min-height($line-height) {
+  @if math.is-unitless($line-height) {
+    @return #{$line-height}em;
+  }
+
+  @if math.unit($line-height) != '%' {
+    @return $line-height;
+  }
+
+  @return null;
+}
+
+$form-element-min-height: -form-element-min-height($root-line-height) !default;
 $media-element-vertical-align: middle !default;
 $monospace-font-family: monospace !default;
 $table-border-collapse: collapse !default;

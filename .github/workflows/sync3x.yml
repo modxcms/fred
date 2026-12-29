@@ -13,15 +13,26 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Get Branch Name
         uses: nelonoel/branch-name@v1.0.1
 
       - run: echo "BRANCH_NAME=${BRANCH_NAME}" >> $GITHUB_ENV
 
-      - name: Build & Deploy GPM Package
-        uses: appleboy/ssh-action@v1.0.3
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build JS
+        run: |
+          npm ci
+          npm run build
+
+      - name: Checkout Branch on Server
+        uses: appleboy/ssh-action@v1.2.5
         env:
           BRANCH: ${{ env.BRANCH_NAME }}
         with:
@@ -30,7 +41,6 @@ jobs:
           key: ${{ secrets.DEPLOY_KEY }}
           username: ${{ secrets.DEPLOY_USER }}
           envs: BRANCH
-          script_stop: true
           script: |
             cd /www/pkgs/fred/
             git add .
@@ -40,9 +50,34 @@ jobs:
             git pull origin $BRANCH
             cd /www/pkgs/fred/core/components/fred/
             /home/.bin/composer install --no-dev
+
+      - name: Rsync Built Assets
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          rsync -avz \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new" \
+            assets/components/fred/web/ \
+            "$DEPLOY_USER@$DEPLOY_HOST:/www/pkgs/fred/assets/components/fred/web/"
+          rm -f ~/.ssh/deploy_key
+
+      - name: Build GPM Package
+        uses: appleboy/ssh-action@v1.2.5
+        env:
+          BRANCH: ${{ env.BRANCH_NAME }}
+        with:
+          command_timeout: 20m
+          host: ${{ secrets.DEPLOY_HOST }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          username: ${{ secrets.DEPLOY_USER }}
+          envs: BRANCH
+          script: |
             cd /www/pkgs/fred/
-            npm install
-            npm run build
             /www/pkgs/gpm/bin/gpm fred:update --alterDB
             git add .
             git commit -m "Update fred 3.x tables"

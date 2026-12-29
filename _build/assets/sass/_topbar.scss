@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "vars" as *;
+
 .fred:before{
   content: "";
   clear:both;
@@ -35,7 +38,7 @@
         transition: $timing;
         line-height: 28px;
         &:hover{
-          background-color: darken($black, 15%);
+          background-color: color.adjust($black, $lightness: -15%, $space: hsl);
           color: $white;
           cursor: pointer;
         }

@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "vars" as *;
+
 .fred--tagger_field{
   position: relative;
 }
@@ -98,7 +101,7 @@
     text-indent: -9999px;
     transition: $timing;
     &:hover{
-      background-color: darken($green, 10%);
+      background-color: color.adjust($green, $lightness: -10%, $space: hsl);
     }
   }
   .choices {

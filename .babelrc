@@ -1,6 +1,8 @@
 {
   "presets": [
-    ["@babel/preset-env", { "targets": "> 0.25%, not dead", "corejs":  "3.37", "useBuiltIns": "usage"}]
+    ["@babel/preset-env", { "targets": "> 0.25%, not dead" }]
   ],
-  "plugins": ["@babel/plugin-transform-class-properties"]
+  "plugins": [
+    ["babel-plugin-polyfill-corejs3", { "method": "usage-global", "version": "3.51" }]
+  ]
 }

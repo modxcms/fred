@@ -4,37 +4,40 @@
   v0.0.1
 
 */
-@import "flatpickr";
-@import "nouislider";
+@use "sass:meta";
 
 //Part of the Bootstrap - Need Globally
-@import "dragula";
-@import "vars";
+@use "draggable";
+@use "choices";
+@use "choices-white";
 
 .fred{
-  @import "reset";
-  @import "breakpoints";
-  @import "utility";
-  @import "grids";
-  @import "topbar";
-  @import "sidebar";
-  @import "launcher";
-  @import "forms";
-  @import "panels";
-  @import "flatpickr_override";
-  @import "fields";
-  @import "colorPicker";
-  @import "nouislider_override";
-  @import "tagger";
+  // Vendor styles are scoped so they don't restyle the client's own widgets
+  @include meta.load-css("flatpickr");
+  @include meta.load-css("nouislider");
+  @include meta.load-css("reset");
+  @include meta.load-css("breakpoints");
+  @include meta.load-css("utility");
+  @include meta.load-css("grids");
+  @include meta.load-css("topbar");
+  @include meta.load-css("sidebar");
+  @include meta.load-css("launcher");
+  @include meta.load-css("forms");
+  @include meta.load-css("panels");
+  @include meta.load-css("flatpickr_override");
+  @include meta.load-css("fields");
+  @include meta.load-css("colorPicker");
+  @include meta.load-css("nouislider_override");
+  @include meta.load-css("tagger");
 }
 .fred,.mce-fred--modxlink{
-  @import "choices";
+  @include choices.styles;
 }
 .mce-fred--modxlink{
-  @import "choices-white";
-  @import "tinymce";
+  @include choices-white.styles;
+  @include meta.load-css("tinymce");
 }
-@import "dropzone";
-@import "buttons";
-@import "body";
-@import "safari";
+@include meta.load-css("dropzone");
+@include meta.load-css("buttons");
+@include meta.load-css("body");
+@include meta.load-css("safari");
