@@ -125,6 +125,8 @@ The following Settings types are used to configure Elements in Fred.
 
 #### datepicker
 
+![option_datepicker.png](img/option_datepicker.png)
+
 - A calendar for choosing a date, with an optional time
 - Type-specific properties:
     - `enableTime` - If set to `true` a time can be chosen as well; Default: `false`
