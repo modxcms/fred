@@ -228,6 +228,41 @@
           "required": [
             "name",
             "label",
+            "type"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "type": {
+              "const": "datepicker"
+            },
+            "value": {
+              "type": "string"
+            },
+            "enableTime": {
+              "type": "boolean"
+            },
+            "dateFormat": {
+              "type": "string"
+            },
+            "minDate": {
+              "type": "string"
+            },
+            "maxDate": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "label",
             "type",
             "min",
             "max"

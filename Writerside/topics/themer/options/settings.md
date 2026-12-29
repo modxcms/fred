@@ -112,6 +112,18 @@ The following Settings types are used to configure Elements in Fred.
   - `options` - An array of colors; Example: `["lightcoral", "red", "black"]`
 - **Returns** - A string of the color's hexadecimal value
 
+#### datepicker
+
+- A calendar for choosing a date, with an optional time
+- Type-specific properties:
+  - `enableTime` - If set to `true` a time can be chosen as well; Default: `false`
+  - `dateFormat` - The [flatpickr format](https://flatpickr.js.org/formatting/) used for both the input and the returned value; Default: `Y-m-d`, or `Y-m-d H:i` with `enableTime`
+  - `minDate` - The earliest date that can be chosen, in the same format as `dateFormat`, or `today`
+  - `maxDate` - The latest date that can be chosen, in the same format as `dateFormat`, or `today`
+- **Notice:** A default `value` has to be in the same format as `dateFormat`
+- **Returns** - A string of the formatted date, or an empty string if no date is set
+  - With the default format, the output can be changed in Twig: `{% if event_date %}{{ event_date|date('F j, Y') }}{% endif %}`
+
 #### slider
 ![option_slider.png](option_slider.png)
 

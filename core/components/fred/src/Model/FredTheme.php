@@ -255,6 +255,7 @@ class FredTheme extends \xPDO\Om\xPDOSimpleObject
             case 'togglegroup':
             case 'colorswatch':
             case 'colorpicker':
+            case 'datepicker':
             case 'select':
             default:
                 return 'textfield';
